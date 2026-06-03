@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Food - FoodNetwork</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">
+        <h1><span>FoodNetwork</span></h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="food.html">Foods</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+    </ul>
+  </nav>
+
+  <!-- Order Details -->
+  <div class="order-container">
+    <h2>Order Details</h2>
+    
+    <div class="food-item">
+      <h3>Food Ordered: <span id="food-name"></span></h3>
+      <img id="food-image" src="" alt="Food Image" class="food-image">
+    </div>
+
+    <div class="order-form">
+      <h4>Enter Delivery Location</h4>
+      <label for="location">Location:</label>
+      <input type="text" id="location" placeholder="Enter your delivery location" required>
+      
+      <h4>Choose Payment Method</h4>
+      <label for="payment">Payment Method:</label>
+      <select id="payment" required>
+        <option value="credit-card">Credit Card</option>
+        <option value="cash-on-delivery">Cash on Delivery</option>
+      </select>
+
+      <br><br>
+      <button id="place-order" onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+
+  <script>
+    // Fetch the food item and display on the order page
+    const urlParams = new URLSearchParams(window.location.search);
+    const foodName = urlParams.get('foodName');
+    const foodImage = urlParams.get('foodImage');
+
+    document.getElementById('food-name').textContent = foodName;
+    document.getElementById('food-image').src = foodImage;
+
+    // Function to handle order placement
+    function placeOrder() {
+      const location = document.getElementById('location').value;
+      const paymentMethod = document.getElementById('payment').value;
+
+      if (!location || !paymentMethod) {
+        alert('Please fill in all details before placing your order.');
+        return;
+      }
+
+      // Simulating order confirmation
+      alert(`Your order for ${foodName} has been placed successfully! \nLocation: ${location}\nPayment: ${paymentMethod}`);
+    }
+  </script>
+</body>
+</html>
